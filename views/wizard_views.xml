@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_libro_ventas_wizard_form" model="ir.ui.view">
+        <field name="name">libro.ventas.wizard.form</field>
+        <field name="model">libro.ventas.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generar Libro de Ventas (SENIAT)">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group>
+                            <field name="journal_ids" widget="many2many_tags"/>
+                            <field name="currency_id"/>
+                        </group>
+                    </group>
+                    <group string="Parámetros de clasificación (opcional)">
+                        <group>
+                            <field name="general_rate"/>
+                            <field name="reduced_max_rate"/>
+                            <field name="additional_min_rate"/>
+                        </group>
+                        <!-- <label string="Estas tasas/umbrales sirven para clasificar impuestos como 'General', 'Reducida' o 'Adicional' según el porcentaje."/> -->
+                    </group>
+                    <footer>
+                        <button string="Generar XLSX" type="object" name="action_generate_xlsx" class="btn-primary"/>
+                        <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_libro_ventas_wizard" model="ir.actions.act_window">
+        <field name="name">Libro de Ventas SENIAT</field>
+        <field name="res_model">libro.ventas.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_libro_ventas_root" name="Libro de declaración SENIAT" parent="account.menu_finance_reports" sequence="10"/>
+    <menuitem id="menu_libro_ventas_wizard" parent="menu_libro_ventas_root" action="action_libro_ventas_wizard" sequence="10"/>
+
+</odoo>
